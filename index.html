@@ -1,0 +1,114 @@
+<!--
+  Student Names: Maksatkyzy Ayaulym, Erseit Venera, Berikkyzy Bayan
+  Student IDs: 240116013, 240116029, 240116011
+  Course: PED 379 — Web Programming
+  Section: 03-p
+  Assignment: Midterm 2 Project
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyBuddy: find books for any course topic and discuss them with an AI study assistant.">
+  <title>StudyBuddy — find books for any course topic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <nav class="sidebar" aria-label="Main navigation">
+      <a class="nav-link" href="#search" aria-label="Search" title="Search">🔍</a>
+      <a class="nav-link" href="#results" aria-label="Results" title="Results">📚</a>
+      <a class="nav-link" href="#chat" aria-label="Book chat" title="Book chat">💬</a>
+      <a class="nav-link" href="#about" aria-label="About" title="About">ℹ️</a>
+    </nav>
+
+    <div class="content">
+      <header class="topbar">
+        <h1>StudyBuddy</h1>
+        <p class="tagline">Books and an AI study buddy for the topic you are learning</p>
+      </header>
+
+      <main class="stack">
+        <!-- 1. Search: intro + form -->
+        <section class="top-row" id="search">
+          <article class="card hero">
+            <h2>Good luck with your studies!</h2>
+            <p>Type a course topic and StudyBuddy finds matching books on the internet (Open Library). Then open a chat and discuss any book with an AI study assistant powered by Google Gemini.</p>
+          </article>
+
+          <article class="card">
+            <h2>Find books</h2>
+            <form id="search-form" novalidate>
+              <div class="field">
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+                <p class="error" id="name-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="email">University email</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="id@sdu.edu.kz" aria-describedby="email-error">
+                <p class="error" id="email-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="topic">Topic</label>
+                <input type="text" id="topic" name="topic" placeholder="e.g. JavaScript, calculus, pedagogy" aria-describedby="topic-error">
+                <p class="error" id="topic-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="count">Number of results (1–20)</label>
+                <input type="number" id="count" name="count" value="8" aria-describedby="count-error">
+                <p class="error" id="count-error" role="alert"></p>
+              </div>
+              <button type="submit" id="submit-btn">Find books</button>
+              <p class="success" id="form-success" role="status"></p>
+            </form>
+          </article>
+        </section>
+
+        <!-- 2. Results appear BELOW the form -->
+        <section class="card" id="results" aria-live="polite">
+          <h2>Results</h2>
+          <p id="status" class="status">Submit the form to see books here.</p>
+          <ul id="book-list" class="book-grid"></ul>
+        </section>
+
+        <!-- 3. AI book chat (shown after pressing "Discuss this book") -->
+        <section class="card" id="chat" hidden>
+          <h2 id="chat-title">Book chat</h2>
+          <p class="muted">Ask the AI study buddy about this book. The conversation is saved only in this browser.</p>
+          <ul id="chat-messages" class="chat-messages" aria-live="polite"></ul>
+          <p id="chat-empty" class="muted">No messages yet. Ask your first question!</p>
+          <p id="chat-status" class="status" hidden></p>
+          <form id="chat-form" novalidate>
+            <div class="field">
+              <label for="chat-message">Your question (2–300 characters)</label>
+              <textarea id="chat-message" name="chat-message" rows="3" aria-describedby="chat-message-error"></textarea>
+              <p class="error" id="chat-message-error" role="alert"></p>
+            </div>
+            <div class="button-row">
+              <button type="submit" id="chat-send">Send message</button>
+              <button type="button" id="summary-btn" class="btn-light">Summarize this book</button>
+              <button type="button" id="chat-clear" class="btn-light">Clear chat</button>
+            </div>
+            <p class="success" id="chat-success" role="status"></p>
+          </form>
+        </section>
+
+        <section class="card" id="about">
+          <h2>About</h2>
+          <p class="muted">StudyBuddy is a PED 379 project. Books come from the free Open Library Search API. The study assistant uses the Google Gemini API with a key stored in a private config.js file that is never committed to GitHub.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>PED 379 — Web Programming · Midterm 2</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- config.js holds the secret Gemini key and is NOT committed (see config.example.js) -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+/*
+Student Names: Maksatkyzy Ayaulym, Erseit Venera, Berikkyzy Bayan
+Student IDs: 240116013, 240116029, 240116011
+Course: PED 379 — Web Programming
+Section: 03-p
+Assignment: Midterm 2 Project
+*/
+
+/* ---------- Pastel palette (same colors as in the Canva design) ---------- */
+:root {
+  --pink: #fbdfe9;
+  --peach: #ffe3d6;
+  --cream: #fff4e0;
+  --lavender: #e4dcf7;
+  --mint: #d8f0e3;
+  --sky: #dcecf8;
+  --accent: #c7b8f0;      /* buttons */
+  --accent-dark: #a592e0;
+  --ink: #3a3550;
+  --muted: #7d7893;
+  --danger: #b4443a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 1.5rem;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--pink), var(--lavender) 55%, var(--sky));
+}
+h1, h2, p { margin: 0; }
+h2 { font-size: 1.05rem; margin-bottom: .75rem; }
+.muted { color: var(--muted); font-size: .9rem; margin-bottom: .5rem; }
+[hidden] { display: none !important; }
+
+/* ---------- App shell + sidebar ---------- */
+.shell { max-width: 1100px; margin: 0 auto; display: flex; gap: 1.25rem; padding: 1.25rem; border-radius: 32px; background: rgba(255, 255, 255, .6); }
+
+.sidebar { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 64px; padding: 1.25rem 0; border-radius: 24px; background: var(--lavender); align-self: flex-start; }
+.nav-link { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; text-decoration: none; font-size: 1.3rem; }
+.nav-link:hover, .nav-link:focus-visible { background: #fff; }
+
+.content { flex: 1; min-width: 0; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.25rem; margin-bottom: 1.25rem; border-radius: 20px; background: #fff; }
+.topbar h1 { font-size: 1.2rem; }
+.tagline { color: var(--muted); font-size: .9rem; }
+
+/* ---------- Layout: vertical stack, top row uses Grid ---------- */
+.stack { display: flex; flex-direction: column; gap: 1.25rem; }
+.top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.card { background: #fff; border-radius: 20px; padding: 1.25rem; }
+
+.hero { background: linear-gradient(135deg, var(--peach), var(--pink) 60%, var(--lavender)); }
+.hero h2 { font-size: 1.6rem; margin-bottom: .6rem; }
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: .9rem; }
+label { display: block; font-weight: bold; font-size: .9rem; margin-bottom: .25rem; }
+input, textarea { width: 100%; padding: .6rem .75rem; font-family: inherit; font-size: 1rem; color: var(--ink); border: 1px solid #e3deef; border-radius: 12px; background: #fcfbfe; }
+textarea { resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible, .nav-link:focus-visible, a:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
+.invalid { border-color: var(--danger) !important; }
+.error { color: var(--danger); font-size: .85rem; min-height: 1.1em; margin-top: .2rem; }
+.success { color: #2f7a4f; font-weight: bold; margin-top: .6rem; }
+
+button { padding: .65rem 1.3rem; border: 0; border-radius: 12px; background: var(--accent); color: var(--ink); font-size: 1rem; font-weight: bold; cursor: pointer; }
+button:hover { background: var(--accent-dark); color: #fff; }
+button:disabled { opacity: .6; cursor: wait; }
+
+/* ---------- API states ---------- */
+.status { padding: .6rem .9rem; border-radius: 12px; background: #f3f0f8; }
+.status.loading { background: var(--cream); }
+.status.success { background: var(--mint); color: #2f7a4f; }
+.status.error { background: var(--pink); color: var(--danger); }
+
+/* ---------- Book cards ---------- */
+.book-grid { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+.book { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--cream); }
+.book:nth-child(3n+2) { background: var(--sky); }
+.book:nth-child(3n) { background: var(--mint); }
+.book img { width: 100%; height: 200px; object-fit: cover; background: var(--lavender); }
+.book .info { padding: .7rem; display: flex; flex-direction: column; gap: .3rem; flex: 1; }
+.book h3 { margin: 0; font-size: .95rem; }
+.book p { font-size: .85rem; color: var(--muted); }
+.book a { color: #6a55b8; font-size: .85rem; }
+.book button { margin-top: auto; padding: .45rem .8rem; font-size: .85rem; }
+
+/* ---------- Chat ---------- */
+.chat-messages { list-style: none; margin: 0 0 1rem; padding: 0; max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; }
+.msg { padding: .6rem .8rem; border-radius: 14px; background: var(--lavender); max-width: 85%; }
+.msg strong { font-size: .85rem; }
+.msg time { margin-left: .5rem; font-size: .75rem; color: var(--muted); }
+.msg p { margin-top: .2rem; overflow-wrap: anywhere; }
+
+.button-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+.btn-light { background: var(--lavender); }
+.msg.ai { background: var(--sky); align-self: flex-start; }
+.msg.user { background: var(--mint); align-self: flex-end; }
+.msg p { white-space: pre-wrap; }
+#chat-status { margin-bottom: .75rem; }
+
+.footer { text-align: center; margin-top: 1.25rem; color: var(--muted); font-size: .85rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  body { padding: .5rem; }
+  .shell { flex-direction: column; padding: .75rem; border-radius: 20px; }
+  .sidebar { flex-direction: row; width: 100%; padding: .5rem; justify-content: center; }
+  .top-row { grid-template-columns: 1fr; }
+  .topbar { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .msg { max-width: 100%; }
+}
