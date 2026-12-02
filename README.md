@@ -43,9 +43,9 @@ StudyBuddy helps students find books for any course topic and discuss them with 
 ## Group members and roles
 | Member | ID | Role |
 |---|---|---|
-| [Name 1] | [ID] | [e.g. Canva design, HTML structure] |
-| [Name 2] | [ID] | CSS, responsive layout, testing |
-| [Name 3] | [ID] | JavaScript validation, API integration, deployment |
+| Erseit Venera | 240116029 | [e.g. Canva design, HTML structure] |
+| Maksatkyzy Ayaulym | 240116013 | CSS, responsive layout, testing |
+| Berikkyzy Bayan | 240116011 | JavaScript validation, API integration, deployment |
 
 All members contributed to design, coding, testing, documentation and defense preparation. Individual contributions are visible in the GitHub commit history.
 

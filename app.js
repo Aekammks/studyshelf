@@ -1,6 +1,6 @@
 /*
-Student Names: [Full Name 1], [Full Name 2], [Full Name 3]
-Student IDs: [ID 1], [ID 2], [ID 3]
+Student Names: Maksatkyzy Ayaulym, Erseit Venera, Berikkyzy Bayan
+Student IDs: 240116013, 240116029, 240116011
 Course: PED 379 — Web Programming
 Section: 03-p
 Assignment: Midterm 2 Project
