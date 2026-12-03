@@ -13,7 +13,7 @@ StudyBuddy helps students find books for any course topic and discuss them with 
 **Target users:** school and university students.
 
 ## Links
-- GitHub repository: [PASTE LINK]
+- GitHub repository: [(https://github.com/Aekammks/studybuddy.git)]
 - Canva design: [(https://www.canva.com/design/DAHcpmwWIAU/kqwMwlbHwmIxs0kqyhpoog/edit)]
 - Live application (GitHub Pages): [(http://127.0.0.1:5500/)]
 
