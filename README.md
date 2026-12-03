@@ -14,8 +14,8 @@ StudyBuddy helps students find books for any course topic and discuss them with 
 
 ## Links
 - GitHub repository: [PASTE LINK]
-- Canva design: [PASTE LINK]
-- Live application (GitHub Pages): [PASTE LINK]
+- Canva design: [(https://www.canva.com/design/DAHcpmwWIAU/kqwMwlbHwmIxs0kqyhpoog/edit)]
+- Live application (GitHub Pages): [(http://127.0.0.1:5500/)]
 
 ## Features
 - Semantic, responsive layout (Flexbox, Grid, media query), pastel design from Canva
